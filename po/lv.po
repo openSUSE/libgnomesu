@@ -9,16 +9,16 @@ msgstr ""
 "Project-Id-Version: libgnomesu.HEAD\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-04-27 18:44+0200\n"
-"PO-Revision-Date: 2006-06-12 23:25+0300\n"
-"Last-Translator: Raivis Dejus <orvils@gmail.com>\n"
-"Language-Team: Latvian <locale@laka.lv>\n"
+"PO-Revision-Date: 2026-12-25 17:52+0000\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <https://l10n.opensuse.org/projects/libgnomesu/master/"
+"lv/>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: KBabel 1.10.2\n"
-"Plural-Forms:  nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
-"2);\n"
+"X-Generator: Weblate 2026.12.2\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2;\n"
 
 #: ../src/gnomesu-auth-dialog.c:288
 msgid "C_ontinue"
@@ -26,7 +26,7 @@ msgstr "T_urpināt"
 
 #: ../src/gnomesu-auth-dialog.c:368
 msgid "<small><b>_Details</b></small>"
-msgstr ""
+msgstr "<small><b>_Sīkāka informācija</b></small>"
 
 #: ../src/gnomesu-auth-dialog.c:400
 msgid "Command:"
@@ -40,11 +40,11 @@ msgstr "Nepieciešama parole"
 #: ../src/gnomesu-auth-dialog.c:531 ../src/services/pam.c:192
 #: ../src/services/su.c:185
 msgid "The requested action needs further authentication."
-msgstr "Pieprasītajai darbībai nepieciešams turpmāks apstiprinājums."
+msgstr "Pieprasītajai darbībai nepieciešama papildu autentifikācija."
 
 #: ../src/gnomesu-auth-dialog.c:532
 msgid "Please enter the root password to continue."
-msgstr "Lūdzu ievadiet root paroli, lai turpinātu."
+msgstr "Lai turpinātu, ievadiet root paroli."
 
 #: ../src/gnomesu-auth-dialog.c:627
 msgid "_Password:"
@@ -52,12 +52,12 @@ msgstr "_Parole:"
 
 #: ../src/libgnomesu.c:182
 msgid "No services for libgnomesu are available.\n"
-msgstr "Neviens serviss priekš libgnomesu nav pieejams.\n"
+msgstr "Nav pieejams neviens libgnomesu pakalpojums.\n"
 
 #: ../src/services/pam.c:190 ../src/services/su.c:183
 #, c-format
 msgid "Please enter %s's password and click Continue."
-msgstr "Lūdzu ievadiet lietotāja %s paroli un nospiediet Turpināt."
+msgstr "Ievadiet lietotāja %s paroli un nospiediet „Turpināt”."
 
 #: ../src/services/pam.c:195 ../src/services/su.c:188
 #, c-format
@@ -67,39 +67,37 @@ msgstr "Lietotāja %s _parole:"
 #: ../src/services/pam.c:224 ../src/services/su.c:217
 #, c-format
 msgid "User '%s' doesn't exist."
-msgstr "Lietotājs '%s' neeksistē."
+msgstr "Lietotājs „%s” neeksistē."
 
 #: ../src/services/pam.c:229 ../src/services/su.c:221
 msgid "An unknown error occured while authenticating."
-msgstr "Nezināma kļūda kamēr apstiprināja."
+msgstr "Autentificējoties radās nezināma kļūda."
 
 #: ../src/services/pam.c:233 ../src/services/su.c:225
 msgid "You do not have permission to authenticate."
-msgstr "Jums nav atļaujas uz apstiprinājumu."
+msgstr "Jums nav atļaujas autentificēties."
 
 #: ../src/services/pam.c:237
-#, fuzzy
 msgid "Unable to access the authentication information."
-msgstr "Nevarēju inicializet PAM autentifikācijas sistēmu."
+msgstr "Neizdevās piekļūt autentifikācijas informācijai."
 
 #: ../src/services/pam.c:241
-#, fuzzy
 msgid "You reached the limit of tries to authenticate."
-msgstr "Jums nav atļaujas uz apstiprinājumu."
+msgstr "Sasniegts autentifikācijas mēģinājumu ierobežojums."
 
 #: ../src/services/pam.c:245
 #, c-format
 msgid "User account '%s' has expired."
-msgstr ""
+msgstr "Lietotāja konta „%s” derīguma termiņš ir beidzies."
 
 #: ../src/services/pam.c:250
 #, c-format
 msgid "The password of '%s' has expired. Please update the password."
-msgstr ""
+msgstr "Lietotāja „%s” paroles derīguma termiņš ir beidzies. Nomainiet paroli."
 
 #: ../src/services/pam.c:255
 msgid "Unable to initialize the PAM authentication system."
-msgstr "Nevarēju inicializet PAM autentifikācijas sistēmu."
+msgstr "Neizdevās inicializēt PAM autentifikācijas sistēmu."
 
 #: ../su-backend/closeout.c:71 ../su-backend/closeout.c:73
 msgid "write error"
@@ -108,7 +106,7 @@ msgstr "rakstīšanas kļūda"
 #: ../su-backend/version-etc.c:38
 #, c-format
 msgid "Written by %s.\n"
-msgstr "Uzrakstījis %s\n"
+msgstr "Autors: %s.\n"
 
 #: ../su-backend/version-etc.c:39
 msgid ""
@@ -118,13 +116,13 @@ msgid ""
 "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n"
 msgstr ""
 "\n"
-"Copyright (C) 1999 Free Software Foundation, Inc.\n"
-"Šī ir bezmaksas programma; skatīties kodu par autortiesību nosacījumiem.\n"
-"NAV lietošanas garantija; \n"
+"Autortiesības (C) 1999 Free Software Foundation, Inc.\n"
+"Šī ir brīvā programmatūra; kopēšanas nosacījumus skatiet pirmkodā. NAV\n"
+"NEKĀDAS garantijas, pat ne par PIEMĒROTĪBU PĀRDOŠANAI vai NOTEIKTAM MĒRĶIM.\n"
 
 #: ../tools/gnomesu.c:41
 msgid "Pass the command to execute as one single string."
-msgstr "Padodiet komandu, lai izpildītos kā viens strings."
+msgstr "Nodot izpildāmo komandu kā vienu virkni."
 
 #: ../tools/gnomesu.c:41
 msgid "COMMAND"
@@ -132,20 +130,20 @@ msgstr "KOMANDA"
 
 #: ../tools/gnomesu.c:42
 msgid "Run as this user instead of as root."
-msgstr "Palaist kā parastam nevis root lietotājam."
+msgstr "Palaist kā šim lietotājam, nevis kā root."
 
 #: ../tools/gnomesu.c:42
 msgid "USERNAME"
 msgstr "LIETOTĀJVĀRDS"
 
 #: ../tools/gnomesu.c:75
-#, fuzzy, c-format
+#, c-format
 msgid "An unknown error occurred.\n"
-msgstr "Nezināma kļūda kamēr apstiprināja."
+msgstr "Radās nezināma kļūda.\n"
 
 #: ../tools/gnomesu.c:80
 msgid "GNOME SuperUser"
-msgstr "Gnome superlietotājs"
+msgstr "GNOME superlietotājs"
 
 #~ msgid "Administrator (root) privilege is required."
 #~ msgstr "Nepieciešama administratora privilēģija."
