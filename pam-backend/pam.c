@@ -41,6 +41,12 @@
 
 #define PROTOCOL_ASK_PASS		"ASK_PASS\n"		/* Need password */
 #define PROTOCOL_INCORRECT_PASSWORD	"INCORRECT_PASSWORD\n"	/* Entered password is incorrect */
+/* The argument of these is g_strescape()d, so it cannot contain a newline */
+#define PROTOCOL_INFO			"INFO"			/* Message from PAM to display */
+#define PROTOCOL_ASK_SECRET		"ASK_SECRET"		/* Need other hidden input, e.g. a PIN */
+
+/* Keeps an escaped message within the parent's 1024 byte line buffer */
+#define MAX_MESSAGE_BYTES		200
 
 /* One of the following messages are printed on exit */
 #define PROTOCOL_PASSWORD_FAIL		"PASSWORD_FAIL\n"	/* Entered incorrect password too many times (but not an error from PAM) */
@@ -60,8 +66,33 @@
 static FILE *inf, *outf;
 static gboolean interacted = FALSE;
 static gboolean Abort = FALSE;
+static gboolean authenticating = FALSE;
 const gchar *new_user;
 static sig_atomic_t volatile caught_sigterm = 0;
+
+
+/* Send "KEYWORD <escaped text>" to the parent. */
+static void
+send_message (const char *keyword, const char *text)
+{
+	gchar *valid, *escaped;
+	gsize len;
+
+	valid = g_utf8_make_valid (text ? text : "", -1);
+	len = strlen (valid);
+	if (len > MAX_MESSAGE_BYTES) {
+		/* Do not cut a character in half */
+		len = MAX_MESSAGE_BYTES;
+		while (len > 0 && (valid[len] & 0xC0) == 0x80)
+			len--;
+		valid[len] = '\0';
+	}
+
+	escaped = g_strescape (valid, NULL);
+	fprintf (outf, "%s %s\n", keyword, escaped);
+	g_free (escaped);
+	g_free (valid);
+}
 
 
 static int
@@ -80,32 +111,43 @@ su_conv (int num_msg, const struct pam_message **msg, struct pam_response **resp
 		break;
 
 	case PAM_PROMPT_ECHO_OFF:
+	{
+		gchar password[1024];
+
+		/* Already cancelled; do not ask again */
+		if (Abort)
+			return PAM_ABORT;
+
+		interacted = TRUE;
 		if (strncasecmp (msg[i]->msg, "password", 8) == 0)
-		{
-			gchar password[1024];
-
-			interacted = TRUE;
 			fprintf (outf, PROTOCOL_ASK_PASS);
-			safe_memset (password, 0, sizeof (password));
-			if (!fgets (password, sizeof (password), inf)) {
-				safe_memset (password, 0, sizeof (password));
-				fprintf (outf, PROTOCOL_ERROR);
-				Abort = TRUE;
-				return PAM_ABORT;
-			}
+		else
+			send_message (PROTOCOL_ASK_SECRET, msg[i]->msg);
 
-			if (strlen (password) && password[strlen (password) - 1] == 10)
-				password[strlen (password) - 1] = 0;
-			reply[i].resp = g_strdup (password);
+		safe_memset (password, 0, sizeof (password));
+		if (!fgets (password, sizeof (password), inf)) {
 			safe_memset (password, 0, sizeof (password));
-			reply[i].resp_retcode = PAM_SUCCESS;
+			fprintf (outf, PROTOCOL_ERROR);
+			Abort = TRUE;
+			return PAM_ABORT;
 		}
 
+		if (strlen (password) && password[strlen (password) - 1] == 10)
+			password[strlen (password) - 1] = 0;
+		reply[i].resp = g_strdup (password);
+		safe_memset (password, 0, sizeof (password));
+		reply[i].resp_retcode = PAM_SUCCESS;
 		break;
+	}
 
 	case PAM_TEXT_INFO:
 	case PAM_ERROR_MSG:
-		/* Ignore it... */
+		/* Only forward during authentication: session modules also
+		   send messages, after outf has been closed. */
+		if (authenticating) {
+			interacted = TRUE;
+			send_message (PROTOCOL_INFO, msg[i]->msg);
+		}
 		reply[i].resp_retcode = PAM_SUCCESS;
 		break;
 	default:
@@ -246,7 +288,9 @@ main (int argc, char *argv[])
 	/* Ask for password up to 3 times */
 	for (i = 0; i < 3; i++)	{
 		/* Start the authentication */
+		authenticating = TRUE;
 		retval = pam_authenticate (pamh, 0);
+		authenticating = FALSE;
 
 		if (retval != PAM_AUTH_ERR || Abort)
 			break;
